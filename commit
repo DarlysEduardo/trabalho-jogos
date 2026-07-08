@@ -1,0 +1,5 @@
+git config --global user.name "DarlysEduardo"
+git config --global user.email "darlyseduardo.aguiar1@gmail.com"
+
+git add .
+git commit -m "Projeto: Catálogo de Games com FastAPI, SQLAlchemy e Supabase"

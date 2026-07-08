@@ -1,0 +1,63 @@
+<!-- templates/form.html -->
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<form class="formulario" method="post"
+      action="{% if jogo %}/jogos/{{ jogo.id }}/editar{% else %}/jogos{% endif %}">
+
+  <label>Título
+    <input type="text" name="titulo"
+           value="{{ jogo.titulo if jogo else '' }}" required>
+  </label>
+
+  <label>Desenvolvedora
+    <input type="text" name="desenvolvedora"
+           value="{{ jogo.desenvolvedora if jogo else '' }}" required>
+  </label>
+
+  <label>Ano de lançamento
+    <input type="number" name="ano"
+           value="{{ jogo.ano if jogo else '' }}" required>
+  </label>
+
+  <label>Gênero
+    <input type="text" name="genero"
+           value="{{ jogo.genero if jogo else '' }}" required>
+  </label>
+
+  <label>Plataforma
+    <input type="text" name="plataforma"
+           value="{{ jogo.plataforma if jogo else '' }}"
+           placeholder="PC, PS5, Xbox, Switch..." required>
+  </label>
+
+  <label>Nota
+    <input type="number" step="0.1" min="0" max="10"
+           name="nota"
+           value="{{ jogo.nota if jogo else 0 }}">
+  </label>
+
+  <label class="checkbox">
+    <input type="checkbox" name="jogado"
+           {% if jogo and jogo.jogado %}checked{% endif %}>
+    Jogado
+  </label>
+
+  <button class="btn" type="submit">💾 Salvar Game</button>
+
+</form>
+
+{% endblock %}
+
+<label>Gênero
+  <select name="genero_id" required>
+    {% for g in generos %}
+    <option value="{{ g.id }}"
+      {% if jogo and jogo.genero_id == g.id %}selected{% endif %}>
+      {{ g.nome }}
+    </option>
+    {% endfor %}
+  </select>
+</label>

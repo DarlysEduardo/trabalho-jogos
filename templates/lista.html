@@ -1,0 +1,51 @@
+<!-- templates/lista.html -->
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="grade">
+  {% for jogo in jogos %}
+  <article class="card">
+
+    <h2>{{ jogo.titulo }}</h2>
+
+    <p class="meta">
+      {{ jogo.desenvolvedora }} · {{ jogo.ano }}
+    </p>
+
+    <p class="genero">
+      🎮 {{ jogo.genero }}
+    </p>
+
+    <p class="plataforma">
+      🕹️ {{ jogo.plataforma }}
+    </p>
+
+    <p class="nota">
+      ⭐ {{ jogo.nota }}/10
+    </p>
+
+    <p class="status {{ 'jogado' if jogo.jogado else 'nao-jogado' }}">
+      {{ '✅ Jogado' if jogo.jogado else '🎮 Não jogado' }}
+    </p>
+
+    <div class="acoes">
+      <a class="btn" href="/jogos/{{ jogo.id }}/editar">
+        Editar
+      </a>
+
+      <form action="/jogos/{{ jogo.id }}/excluir" method="post">
+        <button class="btn btn-perigo" type="submit">
+          Excluir
+        </button>
+      </form>
+    </div>
+
+  </article>
+  {% else %}
+  <p>Nenhum game cadastrado ainda.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+<p class="genero">🎮 {{ jogo.genero.nome }}</p>

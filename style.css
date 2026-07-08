@@ -1,0 +1,216 @@
+/* static/style.css */
+
+:root {
+  --primaria: #6C63FF;          /* Roxo gamer */
+  --primaria-escura: #4B42D4;
+  --perigo: #E53935;
+  --fundo: #1B1F27;
+  --card: #2A2F3A;
+  --texto: #F5F5F5;
+  --texto-secundario: #B0BEC5;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --raio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* Cabeçalho */
+
+.topo {
+  background: linear-gradient(90deg, var(--primaria), var(--primaria-escura));
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--sombra);
+}
+
+.topo h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.topo nav {
+  display: flex;
+  gap: 16px;
+}
+
+.topo nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.topo nav a:hover {
+  opacity: 0.8;
+}
+
+/* Conteúdo */
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Grade de games */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Card do game */
+
+.card {
+  background: var(--card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+  color: var(--primaria);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.card .meta {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.card .genero,
+.card .plataforma,
+.card .nota {
+  margin-top: 6px;
+}
+
+.card .nota {
+  font-weight: bold;
+}
+
+/* Status */
+
+.card .status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.card .status.jogado {
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.card .status.nao-jogado {
+  background: #455A64;
+  color: #FFFFFF;
+}
+
+/* Botões */
+
+.card .acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Botões */
+
+.btn {
+  display: inline-block;
+  background: var(--primaria);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primaria-escura);
+  transform: translateY(-2px);
+}
+
+.btn-perigo {
+  background: var(--perigo);
+}
+
+.btn-perigo:hover {
+  background: #B71C1C;
+}
+
+/* Formulário */
+
+.formulario {
+  background: var(--card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 28px;
+  max-width: 550px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.formulario input,
+.formulario select {
+  background: #FFFFFF;
+  color: #263238;
+  padding: 10px;
+  border: 1px solid #CFD8DC;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: var(--primaria);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.formulario .checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+

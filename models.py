@@ -1,22 +1,3 @@
-# models.py
-
-from sqlalchemy.orm import Mapped, mapped_column
-from database import Base
-
-class Jogo(Base):
-    __tablename__ = "jogos"
-
-    id: Mapped[int] = mapped_column(primary_key=True)   # chave primária
-    titulo: Mapped[str]                                 # obrigatório
-    desenvolvedora: Mapped[str]
-    ano: Mapped[int]
-    genero: Mapped[str]                                 # por enquanto, texto
-    plataforma: Mapped[str]
-    nota: Mapped[float] = mapped_column(default=0)      # 0 a 10
-    jogado: Mapped[bool] = mapped_column(default=False)
-
-# models.py
-
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -48,4 +29,3 @@ class Jogo(Base):
     genero_id: Mapped[int] = mapped_column(ForeignKey("generos.id"))
 
     genero: Mapped["Genero"] = relationship(back_populates="jogos")
-

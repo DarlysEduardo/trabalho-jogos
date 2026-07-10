@@ -47,7 +47,20 @@ from database import Base, engine, get_session
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)   # cria as tabelas
+    Base.metadata.create_all(bind=engine)
+
+    with Session(engine) as session:
+        if not session.scalars(select(models.Genero)).first():
+            session.add_all([
+                models.Genero(nome="Ação"),
+                models.Genero(nome="Aventura"),
+                models.Genero(nome="RPG"),
+                models.Genero(nome="Esporte"),
+                models.Genero(nome="Corrida"),
+                models.Genero(nome="Terror"),
+            ])
+            session.commit()
+
     yield
 
 
@@ -79,44 +92,6 @@ def listar(request: Request, session: Session = Depends(get_session)):
     )
 
 
-# CREATE — formulário vazio
-@app.get("/jogos/novo")
-def form_novo(request: Request, session: Session = Depends(get_session)):
-    return templates.TemplateResponse(
-        request,
-        "form.html",
-        {
-            "jogo": None
-        }
-    )
-
-
-# CREATE — grava no banco
-@app.post("/jogos")
-def criar(
-    titulo: str = Form(...),
-    desenvolvedora: str = Form(...),
-    ano: int = Form(...),
-    genero: str = Form(...),
-    plataforma: str = Form(...),
-    nota: float = Form(0),
-    jogado: bool = Form(False),
-    session: Session = Depends(get_session),
-):
-    jogo = models.Jogo(
-        titulo=titulo,
-        desenvolvedora=desenvolvedora,
-        ano=ano,
-        genero=genero,
-        plataforma=plataforma,
-        nota=nota,
-        jogado=jogado,
-    )
-
-    session.add(jogo)
-    session.commit()
-
-    return RedirectResponse(url="/jogos", status_code=303)
 
 # main.py (continuação)
 
@@ -271,6 +246,3 @@ def atualizar(
     session.commit()
 
     return RedirectResponse(url='/jogos', status_code=303)
-
-INSERT INTO generos (nome) VALUES
-('Ação'), ('Aventura'), ('RPG'), ('FPS'), ('TPS'), ('Estratégia'), ('Simulação'), ('Corrida'), ('Esporte'), ('Luta'), ('Terror'), ('Sobrevivência'), ('Plataforma'), ('Puzzle'), ('Mundo Aberto'), ('Battle Royale'), ('MOBA'), ('MMORPG'), ('Sandbox'), ('Indie');
